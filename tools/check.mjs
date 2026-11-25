@@ -38,6 +38,11 @@ ok(sec("vs", "alternate").units.length === 14, "Vishnu Sahasranama alternate con
 ok(same(nums(sec("hc", "chaupai")), seq(40)) && sec("hc", "chaupai").units.every((u) => u.lines.length === 2), "Hanuman Chalisa: 40 chaupais of two lines");
 ok(sec("hc", "doha-open").units.length === 2, "Hanuman Chalisa: 2 opening dohas");
 ok(sec("hc", "doha-close").units.length === 1, "Hanuman Chalisa: 1 closing doha");
+{
+	const all = DATA.mn.sections.flatMap((s) => s.units);
+	ok(same(all.map((u) => u.n), seq(all.length)) && all.every((u) => u.lines.length >= 1), `Mantras: numbered 1..${all.length} across the tab`);
+	ok(same(sec("mn", "krishna").units[0].lines, [ "ॐ कृष्णाय वासुदेवाय हरये परमात्मने ।", "प्रणतः क्लेशनाशाय गोविन्दाय नमो नमः ॥" ]), "Mantras: Krishna mantra text");
+}
 for (const t of Object.values(DATA)) {
 	const units = t.sections.reduce((a, s) => a + s.units.length, 0);
 	console.log(`       ${t.short}: ${units} recitation units`);
@@ -149,6 +154,7 @@ const SAMPLES = [
 	[ "संकट तें हनुमान छुड़ावै ।", true, "saṃkaṭa teṃ hanumāna chuṛāvai |" ],
 	[ "कृपा करहु गुरु देव की नाईं ॥", true, "kr̥pā karahu guru deva kī nāīṃ ||" ],
 	[ "जय हनुमान ज्ञान गुन सागर ।", true, "jaya hanumāna jñāna guna sāgara |" ],
+	[ "प्रणतः क्लेशनाशाय गोविन्दाय नमो नमः ॥", false, "praṇataḥ kleśanāśāya govindāya namo namaḥ ||" ],
 ];
 for (const [ dev, hindi, want ] of SAMPLES) {
 	const got = deva2iast(dev, hindi);

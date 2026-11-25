@@ -167,6 +167,19 @@ def parse_hc():
 	]
 
 
+# ---------------------------------------------------------------- Mantras
+# Short prayers with no sanskritdocuments.org source file. Number them 1, 2, 3 across the tab.
+
+MANTRAS = [
+	{"id": "krishna", "dev": "", "lat": "Śrī Kṛṣṇa Mantra", "gloss": "For relief from troubles", "units": [
+		{"n": 1, "auto": True, "lines": [
+			"ॐ कृष्णाय वासुदेवाय हरये परमात्मने ।",
+			"प्रणतः क्लेशनाशाय गोविन्दाय नमो नमः ॥",
+		]},
+	]},
+]
+
+
 def build():
 	fetch_sources()
 	vs = parse_vs()
@@ -179,6 +192,8 @@ def build():
 			"lat": "Śrī Viṣṇu Sahasranāma Stotram",
 			"meta": "Mahābhārata, Anuśāsana Parva, Adhyāya 149",
 			"hindi": False,
+			"goto": "stotram",
+			"gotoNote": "The stotram has ślokas 1 to 108.",
 			"source": BASE + "/doc_vishhnu/vsahasranew.html",
 			"pdf": BASE + "/doc_vishhnu/vsahasranew.pdf",
 			"sections": vs,
@@ -190,9 +205,26 @@ def build():
 			"lat": "Śrī Hanumāna Cālīsā",
 			"meta": "Gosvāmī Tulasīdāsa, in Awadhi",
 			"hindi": True,
+			"goto": "chaupai",
+			"gotoNote": "The Chalisa has caupāīs 1 to 40.",
 			"source": BASE + "/doc_hanumaana/hanuman40.html",
 			"pdf": BASE + "/doc_hanumaana/hanuman40.pdf",
 			"sections": hc,
+		},
+		"mn": {
+			"id": "mn",
+			"short": "Mantras",
+			"dev": "मन्त्र",
+			"lat": "Mantras",
+			"meta": "Short traditional prayers",
+			"hindi": False,
+			"goto": None,
+			"gotoNote": "Mantras are numbered 1 to %d." % len(MANTRAS),
+			"credit": [
+				"Traditional prayers, widely recited, given as they are commonly printed. Numbers are added here for reference.",
+				"Śrī Kṛṣṇa Mantra: गोविन्दाय is written with the full nasal letter, as in Sanskrit prints (some Hindi prints write गोविंदाय).",
+			],
+			"sections": MANTRAS,
 		},
 	}
 	payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"))

@@ -133,7 +133,8 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .topbar.scrolled { border-bottom-color: var(--rule); }
 .tabs {
 	display: grid;
-	grid-template-columns: 1fr 1fr;
+	grid-auto-flow: column;
+	grid-auto-columns: 1fr;
 	gap: 4px;
 	max-width: 40rem;
 	margin: 0 auto;
@@ -654,12 +655,17 @@ body[data-script="both"] .rc-card .lat { margin-top: .9rem; color: var(--ink-2);
 			<span class="t-dev" lang="hi">हनुमान चालीसा</span>
 			<span class="t-en">Hanuman Chalisa</span>
 		</button>
+		<button class="tab" role="tab" id="tab-mn" data-text="mn" aria-selected="false" aria-controls="text-mn">
+			<span class="t-dev" lang="sa">मन्त्र</span>
+			<span class="t-en">Mantras</span>
+		</button>
 	</div>
 </header>
 
 <main class="wrap" id="main">
 	<section class="text" id="text-vs" data-id="vs" role="tabpanel" aria-labelledby="tab-vs"></section>
 	<section class="text" id="text-hc" data-id="hc" role="tabpanel" aria-labelledby="tab-hc" hidden></section>
+	<section class="text" id="text-mn" data-id="mn" role="tabpanel" aria-labelledby="tab-mn" hidden></section>
 </main>
 
 <nav class="dock" aria-label="Reading controls">
@@ -895,7 +901,7 @@ const deva2iast = (function () {
 			if (sec.id === "chaupai") return numbered + " caupāīs";
 			return (numbered || sec.units.length) + ((numbered || sec.units.length) === 1 ? " dohā" : " dohās");
 		}
-		if (numbered) return numbered + " ślokas";
+		if (numbered) return numbered + (numbered === 1 ? " śloka" : " ślokas");
 		if (sec.id === "nyasa") return "Nyāsa";
 		return sec.units.length + " ślokas";
 	}
@@ -941,8 +947,9 @@ const deva2iast = (function () {
 			});
 			h += "</section>";
 		});
-		h += "<footer class=\"colophon\"><p class=\"end-mark\" aria-hidden=\"true\">॥</p>"
-			+ "<p>Text from <a href=\"" + t.source + "\" target=\"_blank\" rel=\"noopener\">sanskritdocuments.org</a> "
+		h += "<footer class=\"colophon\"><p class=\"end-mark\" aria-hidden=\"true\">॥</p>";
+		if (t.credit) h += t.credit.map((p) => "<p>" + esc(p) + "</p>").join("") + "<p>The IAST transliteration is generated in this page from the Devanagari.</p></footer>";
+		else h += "<p>Text from <a href=\"" + t.source + "\" target=\"_blank\" rel=\"noopener\">sanskritdocuments.org</a> "
 			+ "(<a href=\"" + t.pdf + "\" target=\"_blank\" rel=\"noopener\">Devanagari PDF</a>), reproduced as published. "
 			+ "Their texts are prepared by volunteers for personal study and research; please help maintain respect for the volunteer spirit.</p>"
 			+ (t.hindi
@@ -953,8 +960,7 @@ const deva2iast = (function () {
 		list.forEach((x) => { x.el = document.getElementById(x.id); });
 		flat[t.id] = list;
 	}
-	renderText(DATA.vs);
-	renderText(DATA.hc);
+	Object.values(DATA).forEach(renderText);
 
 	/* ---------- preferences ---------- */
 	const SCRIPT_LABEL = {
@@ -1319,11 +1325,12 @@ const deva2iast = (function () {
 		else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
 		else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
 	});
-	/* Arrow keys move between the two text tabs. */
+	/* Arrow keys move between the text tabs. */
 	document.querySelector(".tabs").addEventListener("keydown", (e) => {
 		if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
 		const tabs = [ ...document.querySelectorAll(".tab") ];
-		const next = tabs[(tabs.indexOf(document.activeElement) + 1) % tabs.length];
+		const step = e.key === "ArrowLeft" ? -1 : 1;
+		const next = tabs[(tabs.indexOf(document.activeElement) + step + tabs.length) % tabs.length];
 		if (next) { e.preventDefault(); next.focus(); next.click(); }
 	});
 
@@ -1348,14 +1355,14 @@ const deva2iast = (function () {
 		return textId + "/" + (x.u.n ? x.sec.id + "/" + x.u.n : "u" + k);
 	}
 	function parseRef(hash) {
-		const m = /^#?(vs|hc)(?:\/([a-z-]+|u\d+|\d+))?(?:\/(\d+))?$/.exec(decodeURIComponent(hash || ""));
+		const m = /^#?(vs|hc|mn)(?:\/([a-z-]+|u\d+|\d+))?(?:\/(\d+))?$/.exec(decodeURIComponent(hash || ""));
 		if (!m || !DATA[m[1]]) return null;
 		const textId = m[1];
 		const list = flat[textId];
 		let secId = m[2] || null;
 		let n = m[3] ? Number(m[3]) : null;
 		if (secId && /^u\d+$/.test(secId)) { const k = Number(secId.slice(1)); return k < list.length ? { textId, k } : null; }
-		if (secId && /^\d+$/.test(secId)) { n = Number(secId); secId = textId === "vs" ? "stotram" : "chaupai"; }
+		if (secId && /^\d+$/.test(secId)) { n = Number(secId); secId = DATA[textId].goto; if (!secId) { const k = list.findIndex((x) => x.u.n === n); return k >= 0 ? { textId, k } : null; } }
 		if (!secId) return { textId, k: null };
 		if (!DATA[textId].sections.some((x) => x.id === secId)) return null;
 		if (n === null) return { textId, secId };
@@ -1433,9 +1440,8 @@ const deva2iast = (function () {
 		if (!raw) { res.innerHTML = ""; note.textContent = ""; return; }
 		if (/^[0-9०-९]+$/.test(raw)) {
 			const n = Number(raw.replace(/[०-९]/g, (d) => "०१२३४५६७८९".indexOf(d)));
-			const secId = t.hindi ? "chaupai" : "stotram";
-			const k = flat[state.text].findIndex((x) => x.sec.id === secId && x.u.n === n);
-			if (k < 0) { res.innerHTML = ""; note.textContent = t.hindi ? "The Chalisa has caupāīs 1 to 40." : "The stotram has ślokas 1 to 108."; return; }
+			const k = flat[state.text].findIndex((x) => (!t.goto || x.sec.id === t.goto) && x.u.n === n);
+			if (k < 0) { res.innerHTML = ""; note.textContent = t.gotoNote; return; }
 			note.textContent = "Press Enter or tap to go.";
 			res.innerHTML = item(k, flat[state.text][k].u.lines[0], false, "");
 			return;

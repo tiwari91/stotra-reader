@@ -1,15 +1,16 @@
 # Stotra Reader
 
-A one-page reader for two devotional texts:
+A one-page reader for devotional texts:
 
 - **Sri Vishnu Sahasranama Stotram** (Mahābhārata, Anuśāsana Parva 149): pūrvapīṭhikā (22 ślokas), pūrvanyāsa, dhyānam (7), the stotram (108), uttaranyāsa and phalaśruti (33), plus the additional and alternate concluding ślokas exactly as the source gives them.
 - **Hanuman Chalisa** (Tulasīdāsa): 2 opening dohās, 40 caupāīs, the closing dohā, and the āratī that the source prints after it.
+- **Mantras**: short traditional prayers, numbered across the tab. Now: Śrī Kṛṣṇa Mantra (ॐ कृष्णाय वासुदेवाय हरये परमात्मने). Add more to `MANTRAS` in `tools/build.py`.
 
 Open `index.html` in any browser, or serve the folder with GitHub Pages. Everything (text, styles, script) is inside that one file. Fonts come from Google Fonts; the service worker keeps them for offline use, and system Devanagari fonts are the fallback.
 
 ## Features
 
-- Switch between the two texts; the app remembers which one you were reading and where.
+- Switch between the texts; the app remembers which one you were reading and where.
 - Devanagari, IAST, or both.
 - Text size from 85% to 160%. Light (saffron on ivory) and dark (night) themes that follow the system, with a manual override.
 - Recite mode: one verse at a time with previous/next buttons, arrow keys, or swipe; a progress bar; and a 108-bead mala counter (tap or press Space). The counter and recite position are saved per text. Recite mode keeps the screen on (it asks again after you switch apps; you can turn this off), and each bead gives a short vibration, with a longer pattern when a mala completes (Android; iOS browsers do not vibrate).
