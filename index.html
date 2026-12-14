@@ -171,9 +171,9 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .hero-head { display: flex; align-items: center; gap: 1.15rem; }
 .hero-emblem {
 	flex: none;
-	width: 78px;
-	height: 78px;
-	border-radius: 50%;
+	width: 74px;
+	height: 92px;
+	border-radius: 38px 38px 14px 14px;
 	background: var(--wash);
 	border: 1px solid var(--rule);
 	display: grid;
@@ -181,12 +181,12 @@ a { color: var(--accent); text-underline-offset: 3px; }
 	color: var(--accent);
 	box-shadow: 0 2px 10px var(--glow);
 }
-.hero-emblem svg { width: 66px; height: 66px; display: block; }
+.hero-emblem svg { width: 64px; height: 84px; display: block; }
 .hero-titles { min-width: 0; }
 @media (max-width: 480px) {
 	.hero-head { flex-direction: column; align-items: flex-start; gap: .75rem; }
-	.hero-emblem { width: 68px; height: 68px; }
-	.hero-emblem svg { width: 58px; height: 58px; }
+	.hero-emblem { width: 64px; height: 80px; }
+	.hero-emblem svg { width: 56px; height: 72px; }
 }
 .tab-ic { display: inline-block; width: 15px; height: 15px; vertical-align: -2px; margin-right: 4px; color: var(--accent); }
 .hero .meta {
@@ -934,55 +934,62 @@ const deva2iast = (function () {
 
 	/* ---------- render ---------- */
 	const flat = {}; // text id -> [{ sec, u, el }]
-	/* Sacred inline SVG emblem of Lord Vishnu for Vishnu Sahasranama (Kirita crown, tilak, Sudarshana Chakra, Shankha, Gada, Padma lotus). */
-	const VISHNU_SVG = `<span class="hero-emblem" role="img" aria-label="Lord Vishnu emblem with Sudarshana Chakra, Shankha, Gada and Padma lotus"><svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-		<!-- Radiant Prabhamandala halo & subtle Sudarshana rays -->
-		<circle cx="60" cy="46" r="34" stroke="currentColor" stroke-width="1.2" opacity="0.28"/>
-		<circle cx="60" cy="46" r="28" stroke="currentColor" stroke-width="1.1" stroke-dasharray="3.2 3.2" opacity="0.5"/>
-		<!-- Kirita Mukuta (tall ornate crown) -->
-		<path d="M51 30 L53 16 L60 10 L67 16 L69 30 Z" fill="currentColor" opacity="0.16" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-		<path d="M52 24 H68 M54 19 H66" stroke="currentColor" stroke-width="1.2" opacity="0.75"/>
-		<circle cx="60" cy="10" r="2.2" fill="currentColor"/>
-		<!-- Serene face, Makara Kundala earrings & Vaishnava Urdhva Pundra tilak -->
-		<path d="M50 31 C50 41 54 46 60 46 C66 46 70 41 70 31 Z" fill="var(--paper)" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
-		<path d="M58 32.5 V37 C58 38.2 62 38.2 62 37 V32.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-		<line x1="60" y1="33.5" x2="60" y2="37.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-		<path d="M54 38.5 Q56 37.5 58 38.5 M62 38.5 Q64 37.5 66 38.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
-		<path d="M57.5 42 Q60 43.8 62.5 42" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
-		<circle cx="48.5" cy="38" r="2" stroke="currentColor" stroke-width="1.2"/>
-		<circle cx="71.5" cy="38" r="2" stroke="currentColor" stroke-width="1.2"/>
-		<!-- Shoulders, Pitambara drape & Vanamala garland -->
-		<path d="M44 54 C48 48 53 47 60 47 C67 47 72 48 76 54 L73 78 H47 Z" fill="currentColor" opacity="0.12" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-		<path d="M51 48 Q60 66 69 48" stroke="currentColor" stroke-width="1.35" stroke-dasharray="2.4 1.8" opacity="0.85"/>
-		<path d="M54 47.5 Q60 55 66 47.5" stroke="currentColor" stroke-width="1.5"/>
-		<!-- Upper-left arm holding Sudarshana Chakra (viewer left) -->
-		<path d="M46 54 L30 44" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-		<g transform="translate(23 36)">
-			<circle cx="0" cy="0" r="8.5" fill="currentColor" opacity="0.14" stroke="currentColor" stroke-width="1.5"/>
-			<circle cx="0" cy="0" r="3" fill="currentColor"/>
-			<path d="M0 -11 V-8.5 M0 8.5 V11 M-11 0 H-8.5 M8.5 0 H11 M-7.8 -7.8 L-6 -6 M6 6 L7.8 7.8 M7.8 -7.8 L6 -6 M-6 6 L-7.8 7.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+	/* Standing Lord Vishnu murti SVG emblem (ribbed Prabhamandala halo, tiered Kirita Mukuta,
+	   Sudarshana Chakra, Panchajanya Shankha, Kaumodaki Gada resting on the lotus pedestal, Padma, pleated dhoti). */
+	const VISHNU_SVG = `<span class="hero-emblem" role="img" aria-label="Standing Lord Vishnu murti with Sudarshana Chakra, Shankha, Gada and lotus pedestal"><svg viewBox="0 0 110 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+		<!-- Ribbed circular Prabhamandala halo behind crown -->
+		<circle cx="55" cy="24" r="19" fill="currentColor" opacity="0.1" stroke="currentColor" stroke-width="1.5"/>
+		<circle cx="55" cy="24" r="15.5" stroke="currentColor" stroke-width="1.3" stroke-dasharray="1.8 2.2" opacity="0.7"/>
+		<!-- Tiered Kirita Mukuta crown -->
+		<path d="M46 31 L48.5 14 L52 9.5 L55 7.5 L58 9.5 L61.5 14 L64 31 Z" fill="var(--paper)" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round"/>
+		<path d="M46 31 L48.5 14 L55 8 L61.5 14 L64 31 Z" fill="currentColor" opacity="0.22"/>
+		<path d="M47.5 26 H62.5 M48.8 21.5 H61.2 M50.5 17 H59.5 M52.2 13 H57.8" stroke="currentColor" stroke-width="1.15"/>
+		<!-- Calm face, arched brows, Vaishnava tilak, earrings -->
+		<path d="M46.5 31 C46.5 41.5 50 47 55 47 C60 47 63.5 41.5 63.5 31 Z" fill="var(--paper)" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round"/>
+		<path d="M53.3 32.5 V36.5 C53.3 37.6 56.7 37.6 56.7 36.5 V32.5" stroke="currentColor" stroke-width="1.05" stroke-linecap="round"/>
+		<line x1="55" y1="33.5" x2="55" y2="37.2" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+		<path d="M49.5 38.2 Q51.5 37.2 53.3 38.2 M56.7 38.2 Q58.5 37.2 60.5 38.2" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/>
+		<path d="M52.5 42.3 Q55 44 57.5 42.3" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/>
+		<path d="M45 36.5 C43.5 38 43.5 41 45.5 41.5 M65 36.5 C66.5 38 66.5 41 64.5 41.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+		<!-- Torso, layered necklaces (Kaustubha & Vanamala) -->
+		<path d="M41 53 C45 48 50 47.5 55 47.5 C60 47.5 65 48 69 53 L65.5 76 H44.5 Z" fill="currentColor" opacity="0.16" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+		<path d="M47 48.5 Q55 56 63 48.5 M45.5 50.5 Q55 63 64.5 50.5 M46 53 Q55 72 64 53" stroke="currentColor" stroke-width="1.15" opacity="0.85"/>
+		<circle cx="55" cy="57.5" r="1.6" fill="currentColor"/>
+		<!-- Upper-left arm (viewer left) raised holding Sudarshana Chakra -->
+		<path d="M42 54 L31 61 L25 52" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.22"/>
+		<path d="M42 54 L31 61 L25 52" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+		<g transform="translate(24 41)">
+			<circle cx="0" cy="0" r="8.2" fill="currentColor" opacity="0.18" stroke="currentColor" stroke-width="1.45"/>
+			<circle cx="0" cy="0" r="2.6" fill="currentColor"/>
+			<path d="M0 -10.5 V-8.2 M0 8.2 V10.5 M-10.5 0 H-8.2 M8.2 0 H10.5 M-7.4 -7.4 L-5.8 -5.8 M5.8 5.8 L7.4 7.4 M7.4 -7.4 L5.8 -5.8 M-5.8 5.8 L-7.4 7.4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
 		</g>
-		<!-- Upper-right arm holding Panchajanya Shankha (conch, viewer right) -->
-		<path d="M74 54 L90 44" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-		<g transform="translate(97 37)">
-			<path d="M0 -9 C5 -7 7 -1 4 5 C2 8 -2 9 -4 6 C-6 2 -5 -5 0 -9 Z" fill="currentColor" opacity="0.16" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-			<path d="M-2 -3 C1 -3 3 -1 2 2 C1 4 -1 4 -2 2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+		<!-- Upper-right arm (viewer right) raised holding Panchajanya Shankha -->
+		<path d="M68 54 L79 61 L85 52" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.22"/>
+		<path d="M68 54 L79 61 L85 52" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+		<g transform="translate(86 41)">
+			<path d="M0 -9.5 C4.8 -7.5 6.8 -1.5 4.2 5 C2 8.2 -2.2 8.5 -4.2 5.2 C-6 1.5 -4.8 -5.5 0 -9.5 Z" fill="currentColor" opacity="0.18" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"/>
+			<path d="M-1.5 -2.5 C1.2 -2.5 2.6 -0.8 1.8 1.8 C1 3.5 -1 3.5 -1.8 1.8" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/>
 		</g>
-		<!-- Lower arms: Abhaya blessing & Kaumodaki Gada (mace) -->
-		<path d="M48 60 L37 73 M72 60 L82 72" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-		<circle cx="35" cy="73" r="3.2" fill="var(--paper)" stroke="currentColor" stroke-width="1.3"/>
-		<path d="M84 66 V83" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-		<circle cx="84" cy="84" r="4.2" fill="currentColor" opacity="0.22" stroke="currentColor" stroke-width="1.4"/>
-		<!-- Seated lotus posture & blooming Padma lotus pedestal -->
-		<path d="M44 79 C50 74 70 74 76 79 C70 84 50 84 44 79 Z" fill="currentColor" opacity="0.18" stroke="currentColor" stroke-width="1.5"/>
-		<g transform="translate(60 95)" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round">
-			<path d="M0 -11 C5 -6 5 2 0 6 C-5 2 -5 -6 0 -11 Z" fill="currentColor" opacity="0.18"/>
-			<path d="M-2 5 C-11 2 -16 -4 -14 -9 C-8 -7 -3 -2 -2 5 Z" fill="currentColor" opacity="0.13"/>
-			<path d="M2 5 C11 2 16 -4 14 -9 C8 -7 3 -2 2 5 Z" fill="currentColor" opacity="0.13"/>
-			<path d="M-5 6 C-18 6 -27 1 -25 -4 C-17 -3 -9 1 -5 6 Z" fill="currentColor" opacity="0.09"/>
-			<path d="M5 6 C18 6 27 1 25 -4 C17 -3 9 1 5 6 Z" fill="currentColor" opacity="0.09"/>
-			<path d="M-24 9 H24" stroke-width="1.3" stroke-linecap="round" opacity="0.65"/>
-		</g>
+		<!-- Lower-left arm resting on upright Kaumodaki Gada (mace standing on pedestal) -->
+		<path d="M43 58 L39 78 L34 83" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+		<path d="M33 83 L38 113" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" opacity="0.25"/>
+		<path d="M33 83 L38 113" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+		<ellipse cx="38.5" cy="116" rx="4.5" ry="5.2" fill="currentColor" opacity="0.26" stroke="currentColor" stroke-width="1.45"/>
+		<!-- Lower-right arm lowered holding Padma (lotus bud) -->
+		<path d="M67 58 L71 79 L68 89" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+		<path d="M68 89 C65 92 65 96 68 98 C71 96 71 92 68 89 Z" fill="currentColor" opacity="0.22" stroke="currentColor" stroke-width="1.25"/>
+		<!-- Waist girdle (Kamarband) & pleated standing dhoti (Pitambara) -->
+		<rect x="43" y="75" width="24" height="5" rx="2" fill="currentColor" opacity="0.24" stroke="currentColor" stroke-width="1.35"/>
+		<circle cx="55" cy="77.5" r="1.5" fill="var(--paper)" stroke="currentColor" stroke-width="1"/>
+		<path d="M44 80 L45.5 117 H64.5 L66 80 Z" fill="currentColor" opacity="0.15" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+		<path d="M55 80 V117 M51.5 80 L52 117 M58.5 80 L58 117" stroke="currentColor" stroke-width="1.1" opacity="0.75"/>
+		<path d="M45 87 H51.5 M58.5 87 H65 M45.2 94 H51.7 M58.3 94 H64.8 M45.4 101 H51.8 M58.2 101 H64.6 M45.5 108 H52 M58 108 H64.5" stroke="currentColor" stroke-width="0.9" opacity="0.55"/>
+		<!-- Feet standing on lotus -->
+		<path d="M46.5 117 C45.5 121 48 123 53 123 C54.2 123 54.5 120 54.5 117 M55.5 117 C55.5 120 55.8 123 57 123 C62 123 64.5 121 63.5 117" fill="currentColor" opacity="0.2" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
+		<!-- Sculpted Padma Peetha (lotus pedestal) & rectangular murti base -->
+		<path d="M35 134 C37 126 44 123 55 123 C66 123 73 126 75 134 Z" fill="currentColor" opacity="0.18" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"/>
+		<path d="M43 134 C44 127 48 124 55 124 C62 124 66 127 67 134 M50 134 C51 128 53 125 55 125 C57 125 59 128 60 134" stroke="currentColor" stroke-width="1.05" opacity="0.7"/>
+		<rect x="31" y="134" width="48" height="9" rx="1.8" fill="currentColor" opacity="0.24" stroke="currentColor" stroke-width="1.5"/>
 	</svg></span>`;
 
 	function renderText(t) {
