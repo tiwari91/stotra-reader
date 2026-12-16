@@ -26,6 +26,8 @@ FILES = {
 	"vsahasranew.itx": "/doc_vishhnu/vsahasranew.itx",
 	"hanuman40.html": "/doc_hanumaana/hanuman40.html",
 	"hanuman40.itx": "/doc_hanumaana/hanuman40.itx",
+	"gaNeshdvAdashanAmastotram.html": "/doc_ganesha/gaNeshdvAdashanAmastotram.html",
+	"gaNeshdvAdashanAmastotram.itx": "/doc_ganesha/gaNeshdvAdashanAmastotram.itx",
 }
 
 DEV_DIGITS = "०१२३४५६७८९"
@@ -167,6 +169,39 @@ def parse_hc():
 	]
 
 
+# ---------------------------------------------------------------- Ganesha Dvadashanama Stotram
+
+def parse_gn():
+	lines = [l.strip() for l in pre_text("gaNeshdvAdashanAmastotram.html")]
+	lines = [l for l in lines if l and not l.startswith("<h2")]
+	end_i = next((i for i, l in enumerate(lines) if l.startswith("Encoded")), len(lines))
+	lines = lines[:end_i]
+	split_i = next(i for i, l in enumerate(lines) if "द्वादशनामावलि" in l)
+	stotram_lines = lines[:split_i]
+	namavali_lines = lines[split_i + 1:]
+
+	stotram_units = []
+	buf = []
+	for l in stotram_lines:
+		buf.append(l)
+		if "॥" in l or l.startswith("इति "):
+			stotram_units.append(make_unit(buf, None))
+			buf = []
+	if buf:
+		stotram_units.append(make_unit(buf, None))
+
+	namavali_units = []
+	for i, l in enumerate(namavali_lines):
+		m = re.search(r"([०-९]+)\s*।$", l)
+		n = dev_to_int(m.group(1)) if m else i + 1
+		namavali_units.append({"lines": [l], "n": n})
+
+	return [
+		{"id": "stotram", "dev": "स्तोत्रम्", "lat": None, "gloss": "Twelve names of Gaṇeśa", "units": stotram_units},
+		{"id": "namavali", "dev": "द्वादशनामावलिः", "lat": None, "gloss": "Twelve salutations", "units": namavali_units},
+	]
+
+
 # ---------------------------------------------------------------- Mantras
 # Short prayers with no sanskritdocuments.org source file. Number them 1, 2, 3 across the tab.
 
@@ -177,6 +212,50 @@ MANTRAS = [
 			"प्रणतः क्लेशनाशाय गोविन्दाय नमो नमः ॥",
 		]},
 	]},
+	{"id": "gayatri", "dev": "", "lat": "Gāyatrī Mantra", "gloss": "Ṛgveda 3.62.10 — for wisdom and light", "units": [
+		{"n": 2, "auto": True, "lines": [
+			"ॐ भूर्भुवः स्वः ।",
+			"तत्सवितुर्वरेण्यं भर्गो देवस्य धीमहि ।",
+			"धियो यो नः प्रचोदयात् ॥",
+		]},
+	]},
+	{"id": "mrityunjaya", "dev": "", "lat": "Mahāmṛtyuñjaya Mantra", "gloss": "Ṛgveda 7.59.12 — for health and liberation", "units": [
+		{"n": 3, "auto": True, "lines": [
+			"ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम् ।",
+			"उर्वारुकमिव बन्धनान्मृत्योर्मुक्षीय माऽमृतात् ॥",
+		]},
+	]},
+	{"id": "ganesha", "dev": "", "lat": "Gaṇeśa Prārthanā", "gloss": "For removing obstacles", "units": [
+		{"n": 4, "auto": True, "lines": [
+			"वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।",
+			"निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥",
+		]},
+	]},
+	{"id": "shiva", "dev": "", "lat": "Śiva Dhyāna Mantra", "gloss": "Reverence to Lord Śiva and Bhavānī", "units": [
+		{"n": 5, "auto": True, "lines": [
+			"कर्पूरगौरं करुणावतारं संसारसारं भुजगेन्द्रहारम् ।",
+			"सदा वसन्तं हृदयारविन्दे भवं भवानीसहितं नमामि ॥",
+		]},
+	]},
+	{"id": "devi", "dev": "", "lat": "Devī Stuti", "gloss": "Devī Māhātmya — salutation to Śakti", "units": [
+		{"n": 6, "auto": True, "lines": [
+			"या देवी सर्वभूतेषु शक्तिरूपेण संस्थिता ।",
+			"नमस्तस्यै नमस्तस्यै नमस्तस्यै नमो नमः ॥",
+		]},
+	]},
+	{"id": "guru", "dev": "", "lat": "Guru Vandanā", "gloss": "Reverence to the Sadguru", "units": [
+		{"n": 7, "auto": True, "lines": [
+			"गुरुर्ब्रह्मा गुरुर्विष्णुर्गुरुर्देवो महेश्वरः ।",
+			"गुरुः साक्षात्परं ब्रह्म तस्मै श्रीगुरवे नमः ॥",
+		]},
+	]},
+	{"id": "shanti", "dev": "", "lat": "Śānti Mantra", "gloss": "Prayer for universal peace", "units": [
+		{"n": 8, "auto": True, "lines": [
+			"सर्वे भवन्तु सुखिनः सर्वे सन्तु निरामयाः ।",
+			"सर्वे भद्राणि पश्यन्तु मा कश्चिद्दुःखभाग्भवेत् ।",
+			"ॐ शान्तिः शान्तिः शान्तिः ॥",
+		]},
+	]},
 ]
 
 
@@ -184,6 +263,7 @@ def build():
 	fetch_sources()
 	vs = parse_vs()
 	hc = parse_hc()
+	gn = parse_gn()
 	data = {
 		"vs": {
 			"id": "vs",
@@ -210,6 +290,19 @@ def build():
 			"source": BASE + "/doc_hanumaana/hanuman40.html",
 			"pdf": BASE + "/doc_hanumaana/hanuman40.pdf",
 			"sections": hc,
+		},
+		"gn": {
+			"id": "gn",
+			"short": "Ganesha Stotram",
+			"dev": "श्रीगणेशद्वादशनामस्तोत्रम्",
+			"lat": "Śrī Gaṇeśa Dvādaśanāma Stotram",
+			"meta": "Mudgala Purāṇa, with Dvādaśanāmāvaliḥ",
+			"hindi": False,
+			"goto": "stotram",
+			"gotoNote": "The stotram has ślokas 1 to 7.",
+			"source": BASE + "/doc_ganesha/gaNeshdvAdashanAmastotram.html",
+			"pdf": BASE + "/doc_ganesha/gaNeshdvAdashanAmastotram.pdf",
+			"sections": gn,
 		},
 		"mn": {
 			"id": "mn",

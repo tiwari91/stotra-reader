@@ -184,6 +184,10 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .hero-emblem svg { width: 64px; height: 84px; display: block; }
 .hero-titles { min-width: 0; }
 @media (max-width: 480px) {
+	.tabs { padding: 6px 8px; gap: 2px; }
+	.tab { padding: 4px 3px; min-height: 44px; }
+	.tab .t-dev { font-size: .84rem; }
+	.tab .t-en { font-size: .62rem; letter-spacing: .03em; }
 	.hero-head { flex-direction: column; align-items: flex-start; gap: .75rem; }
 	.hero-emblem { width: 64px; height: 80px; }
 	.hero-emblem svg { width: 56px; height: 72px; }
@@ -676,6 +680,10 @@ body[data-script="both"] .rc-card .lat { margin-top: .9rem; color: var(--ink-2);
 			<span class="t-dev" lang="hi">हनुमान चालीसा</span>
 			<span class="t-en">Hanuman Chalisa</span>
 		</button>
+		<button class="tab" role="tab" id="tab-gn" data-text="gn" aria-selected="false" aria-controls="text-gn">
+			<span class="t-dev" lang="sa">गणेश स्तोत्र</span>
+			<span class="t-en">Ganesha</span>
+		</button>
 		<button class="tab" role="tab" id="tab-mn" data-text="mn" aria-selected="false" aria-controls="text-mn">
 			<span class="t-dev" lang="sa">मन्त्र</span>
 			<span class="t-en">Mantras</span>
@@ -686,6 +694,7 @@ body[data-script="both"] .rc-card .lat { margin-top: .9rem; color: var(--ink-2);
 <main class="wrap" id="main">
 	<section class="text" id="text-vs" data-id="vs" role="tabpanel" aria-labelledby="tab-vs"></section>
 	<section class="text" id="text-hc" data-id="hc" role="tabpanel" aria-labelledby="tab-hc" hidden></section>
+	<section class="text" id="text-gn" data-id="gn" role="tabpanel" aria-labelledby="tab-gn" hidden></section>
 	<section class="text" id="text-mn" data-id="mn" role="tabpanel" aria-labelledby="tab-mn" hidden></section>
 </main>
 

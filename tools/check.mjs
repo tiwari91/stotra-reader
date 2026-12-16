@@ -38,9 +38,11 @@ ok(sec("vs", "alternate").units.length === 14, "Vishnu Sahasranama alternate con
 ok(same(nums(sec("hc", "chaupai")), seq(40)) && sec("hc", "chaupai").units.every((u) => u.lines.length === 2), "Hanuman Chalisa: 40 chaupais of two lines");
 ok(sec("hc", "doha-open").units.length === 2, "Hanuman Chalisa: 2 opening dohas");
 ok(sec("hc", "doha-close").units.length === 1, "Hanuman Chalisa: 1 closing doha");
+ok(same(nums(sec("gn", "stotram")), seq(7)), "Ganesha Dvadashanama Stotram: 7 shlokas numbered 1..7");
+ok(same(nums(sec("gn", "namavali")), seq(12)), "Ganesha Dvadashanama Namavali: 12 names numbered 1..12");
 {
 	const all = DATA.mn.sections.flatMap((s) => s.units);
-	ok(same(all.map((u) => u.n), seq(all.length)) && all.every((u) => u.lines.length >= 1), `Mantras: numbered 1..${all.length} across the tab`);
+	ok(all.length === 8 && same(all.map((u) => u.n), seq(all.length)) && all.every((u) => u.lines.length >= 1), `Mantras: numbered 1..${all.length} across the tab`);
 	ok(same(sec("mn", "krishna").units[0].lines, [ "ॐ कृष्णाय वासुदेवाय हरये परमात्मने ।", "प्रणतः क्लेशनाशाय गोविन्दाय नमो नमः ॥" ]), "Mantras: Krishna mantra text");
 }
 for (const t of Object.values(DATA)) {
@@ -87,6 +89,13 @@ if (!haveSources) {
 	mine = flatText("hc");
 	diff = src.findIndex((l, i) => l !== mine[i]);
 	ok(src.length === mine.length && diff === -1, `Hanuman Chalisa: ${mine.length} lines identical to source (${src.length})` + (diff >= 0 ? ` first difference at ${diff}` : ""));
+
+	src = preLines("gaNeshdvAdashanAmastotram.html").map((l) => l.trim());
+	const gnEnd = src.findIndex((l) => l.startsWith("Encoded"));
+	src = (gnEnd >= 0 ? src.slice(0, gnEnd) : src).filter((l) => l && !l.startsWith("<h2") && !l.includes("द्वादशनामावलि"));
+	mine = flatText("gn");
+	diff = src.findIndex((l, i) => l !== mine[i]);
+	ok(src.length === mine.length && diff === -1, `Ganesha Dvadashanama Stotram: ${mine.length} lines identical to source (${src.length})` + (diff >= 0 ? ` first difference at ${diff}` : ""));
 
 	// ------------------------------------------------------------ 3. ITRANS cross-check
 	console.log("Transliteration against the ITRANS (.itx) sources");

@@ -4,7 +4,8 @@ A one-page reader for devotional texts:
 
 - **Sri Vishnu Sahasranama Stotram** (Mahābhārata, Anuśāsana Parva 149): pūrvapīṭhikā (22 ślokas), pūrvanyāsa, dhyānam (7), the stotram (108), uttaranyāsa and phalaśruti (33), plus the additional and alternate concluding ślokas exactly as the source gives them.
 - **Hanuman Chalisa** (Tulasīdāsa): 2 opening dohās, 40 caupāīs, the closing dohā, and the āratī that the source prints after it.
-- **Mantras**: short traditional prayers, numbered across the tab. Now: Śrī Kṛṣṇa Mantra (ॐ कृष्णाय वासुदेवाय हरये परमात्मने). Add more to `MANTRAS` in `tools/build.py`.
+- **Śrī Gaṇeśa Dvādaśanāma Stotram** (Mudgala Purāṇa): 7 ślokas and the 12-name Dvādaśanāmāvaliḥ.
+- **Mantras**: 8 short traditional daily prayers, numbered across the tab (Śrī Kṛṣṇa, Gāyatrī, Mahāmṛtyuñjaya, Gaṇeśa Prārthanā, Śiva Dhyāna, Devī Stuti, Guru Vandanā, and Śānti Mantra). Add more to `MANTRAS` in `tools/build.py`.
 
 Open `index.html` in any browser, or serve the folder with GitHub Pages. Everything (text, styles, script) is inside that one file. Fonts come from Google Fonts; the service worker keeps them for offline use, and system Devanagari fonts are the fallback.
 
